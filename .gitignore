@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+
+# Large data and outputs
+data/
+runs/
+*.pt
+*.pth
+*.onnx
+*.tif
+*.tiff
+*.gpkg
+*.zip
+*.tar.gz
+
+# Backups and temporary files
+*.bak
+*.backup*
+*backup*
+*.tmp
+.DS_Store

@@ -1,0 +1,60 @@
+project:
+  base_dir: .
+  data_source_dir: data
+
+dataset:
+  out_dir: data/final_clean_yolo_dataset_all_rgbi4_70trn_areastratified_5pool
+  image_format: tif
+  channels: rgbi_red_green_blue_nir
+  areas:
+    - Auwald
+    - Chemnitz
+    - Hohes_Holz
+    - Kalebsberg
+    - Leipzig
+    - Rostock
+    - Tharandter_Wald
+  class_id: 0
+  class_name: tree_crown
+  expected_tile_size_px: 500
+  split:
+    seed: 42
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+  image:
+    recipe: rgbi
+    output_format: tif
+
+training:
+  model: yolo26x-seg.pt
+  imgsz: 1024
+  epochs: 200
+  batch: 16
+  device: 0
+  workers: 8
+  patience: 100
+  pretrained: true
+  seed: 42
+  run_name: baseline_yolo26x_rgbi_areastratified
+  runs_dir: runs
+  hyperparameters:
+    optimizer: MuSGD
+  name: baseline_yolo26x_rgbi_areastratified
+
+evaluation:
+  splits:
+    - train
+    - val
+    - test
+  imgsz: 1024
+  device: cpu
+  conf_thresholds:
+    - 0.0
+    - 0.1
+    - 0.2
+    - 0.3
+  output_dir_name: eval_new_update
+
+logging:
+  level: INFO
